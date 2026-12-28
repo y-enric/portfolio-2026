@@ -394,7 +394,7 @@
     sbRing.style.left = (c.x - 8) + 'px';
     sbRing.classList.add('on');
   }
-  function sbSetBtn() {
+  function sbSetBtn() { if (!sbPlay) return;
     sbPlay.classList.toggle('on', sb.playing);
     sbPlayTx.textContent = sb.playing ? '일시 정지' : (sb.done ? '다시 재생' : (sb.t > 0.05 ? '이어서 재생' : '콘티 자동 재생'));
   }
@@ -416,7 +416,7 @@
     sb.raf = 0; sb.last = 0;
     sbSetBtn();
   }
-  function sbReset() {
+  function sbReset() { if (!sbPlay) return;
     if (sb.raf) cancelAnimationFrame(sb.raf);
     sb.raf = 0; sb.playing = false; sb.t = 0; sb.last = 0; sb.done = false; sb.sel = -1;
     sbFill.style.width = '0%'; sbTime.textContent = '0:00 / 0:30';
@@ -435,7 +435,7 @@
     sb.sel = sb.playing ? -1 : i;
     sbRender(); sbSetBtn();
   }
-  sbPlay.addEventListener('click', sbToggle);
+  if (sbPlay) sbPlay.addEventListener('click', sbToggle);
   $$('.cut-hot').forEach(function (b) {
     b.addEventListener('click', function () { sbSeek(parseInt(this.getAttribute('data-cut'), 10) || 0); });
   });
