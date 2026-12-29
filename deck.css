@@ -194,7 +194,9 @@ body.zen #zenExit{display:inline-flex;}
 .lb-meta .cnt{background:var(--green);color:var(--green-dark);font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px;font-variant-numeric:tabular-nums;white-space:nowrap;}
 .lb-meta .ttl{font-size:14px;font-weight:800;}
 .lb-meta .sub{color:rgba(255,255,255,.68);font-size:12.5px;font-weight:500;}
-.lb-meta .hint{color:rgba(255,255,255,.45);font-size:11.5px;font-weight:500;width:100%;text-align:center;}
+.lb-meta .desc{width:100%;max-width:640px;margin:2px auto 0;text-align:left;word-break:keep-all;}
+.lb-meta .desc p{display:flex;gap:10px;margin:8px 0 0;font-size:14px;font-weight:500;line-height:1.55;color:rgba(255,255,255,.9);}
+.lb-meta .desc b{flex:0 0 44px;color:var(--green);font-weight:800;}
 
 /* --- p04 B2B 카드뉴스 4장 (DOM 원본 → 라이트박스에서 확대) --- */
 .lb-card{display:none;position:absolute;left:0;top:0;width:262px;height:262px;overflow:hidden;

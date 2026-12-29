@@ -211,10 +211,10 @@
     cardnews: {
       kind: 'cards',
       items: [
-        { title: '커버 — 손님 왜 줄었지?', sub: '3초에 멈추는 질문형 커버 · 키워드 진단 리포트로 이어집니다' },
-        { title: '01 · 키워드 진단', sub: '경쟁 매장 리뷰 23건 vs 내 매장 4건 — 15개 키워드를 매일 추적해 막대로 비교' },
-        { title: '02 · 체험단 오픈', sub: '조건 없이 지원 → DINO GRAPH 등급으로 선발 → 발행 후 30일 순위 추적' },
-        { title: '03 · 시작', sub: '첫 30일 무료, 이후 월 99,000원 · dinodan.co.kr' }
+        { title: '커버 — 손님 왜 줄었지?', plan: '사장님이 가장 먼저 하는 고민을 첫 줄에 그대로 올려, 넘기던 손을 멈추게 합니다.', design: '어두운 네이비 바탕에 큰 흰 글씨를 두고, 초록 물음표 하나로 시선을 잡았습니다.' },
+        { title: '01 · 키워드 진단', plan: '손님이 줄어든 이유를 숫자로 보여줍니다. 경쟁 매장 리뷰 23건, 내 매장은 4건.', design: '흰 바탕에 막대 두 개만 남겨, 두 매장의 차이가 한눈에 보이게 했습니다.' },
+        { title: '02 · 체험단 오픈', plan: '해결이 어렵지 않다는 것을 지원 → 선발 → 순위 추적의 흐름으로 알려줍니다.', design: '연두 바탕에 체크 세 줄을 쌓아, 위에서 아래로 순서대로 읽히게 했습니다.' },
+        { title: '03 · 시작', plan: '혜택, 가격, 버튼을 마지막 장에 모아 바로 시작할 수 있게 합니다.', design: "디노단 초록을 꽉 채우고 '첫 30일 무료'를 가장 크게 배치했습니다." }
       ]
     },
     posters: {
@@ -232,7 +232,7 @@
 
   function lbScaleForCards() {
     var vw = window.innerWidth, vh = window.innerHeight;
-    var maxW = Math.min(vw * 0.82, 720), maxH = vh * 0.64;
+    var maxW = Math.min(vw * 0.82, 720), maxH = vh * 0.56;
     return Math.max(1.15, Math.min(maxW / 262, maxH / 262));
   }
   function renderLightbox() {
@@ -263,12 +263,11 @@
     var ttl = document.createElement('span'); ttl.className = 'ttl';
     ttl.textContent = it.title || '';
     meta.appendChild(cnt); meta.appendChild(ttl);
-    if (it.sub) { var sub = document.createElement('span'); sub.className = 'sub'; sub.textContent = it.sub; meta.appendChild(sub); }
-    if (g.items.length > 1) {
-      var hint = document.createElement('span'); hint.className = 'hint';
-      hint.textContent = '좌우 버튼 · 키보드 ← → · 화면을 좌우로 밀어 넘기기 — 바깥을 누르면 닫혀요';
-      meta.appendChild(hint);
-    }
+    if (it.plan) {
+      var desc = document.createElement('div'); desc.className = 'desc';
+      desc.innerHTML = '<p><b>기획</b>' + it.plan + '</p><p><b>디자인</b>' + it.design + '</p>';
+      meta.appendChild(desc);
+    } else if (it.sub) { var sub = document.createElement('span'); sub.className = 'sub'; sub.textContent = it.sub; meta.appendChild(sub); }
     var many = g.items.length > 1;
     $('#lbPrev').hidden = !many; $('#lbNext').hidden = !many;
   }
