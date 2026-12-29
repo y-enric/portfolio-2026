@@ -668,6 +668,22 @@ a.live-hot:hover,a.live-hot:focus-visible{box-shadow:inset 0 0 0 2px var(--green
   .cut-ring{transition:none !important;}
 }
 
+/* 배지·재생 버튼 정렬 */
+.rv-tab .new{display:flex;align-items:center;justify-content:center;height:12px;padding:0 4px;line-height:1;top:-8px;}
+.rv-banner::before{width:64px;height:64px;right:-7.5px;top:-14.5px;}
+.rv-play{right:13px;top:6.5px;}
+.rv-dur{right:4px;width:40px;top:33px;line-height:11px;text-align:center;}
+
+/* 리포트 그래프 */
+.rvd-hl em.rise,.rvd-stat .v.rise,.rvd-row .vv em.rise{color:var(--green-deep);}
+.rvd-stat em{padding:0;}
+.rvd-chart .v3{top:70px;left:12px;}.rvd-chart .v6{top:25px;right:10px;color:#2FA52A;animation:rvdDot6 4.2s ease infinite;}
+.rvd-chart .line{stroke-dasharray:1;animation:rvdDraw 4.2s linear infinite;}
+@keyframes rvdDraw{0%{stroke-dashoffset:1;opacity:1}46%{stroke-dashoffset:0}92%{opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.rvd-chart .area{animation:rvdArea 4.2s ease infinite;}@keyframes rvdArea{0%,30%{opacity:0}52%,92%{opacity:1}100%{opacity:0}}
+.rvd-chart circle.d0{animation:rvdDot0 4.2s ease infinite;}@keyframes rvdDot0{0%,0%{opacity:0}4%,92%{opacity:1}100%{opacity:0}}.rvd-chart circle.d1{animation:rvdDot1 4.2s ease infinite;}@keyframes rvdDot1{0%,7%{opacity:0}11%,92%{opacity:1}100%{opacity:0}}.rvd-chart circle.d2{animation:rvdDot2 4.2s ease infinite;}@keyframes rvdDot2{0%,14%{opacity:0}18%,92%{opacity:1}100%{opacity:0}}.rvd-chart circle.d3{animation:rvdDot3 4.2s ease infinite;}@keyframes rvdDot3{0%,21%{opacity:0}25%,92%{opacity:1}100%{opacity:0}}.rvd-chart circle.d4{animation:rvdDot4 4.2s ease infinite;}@keyframes rvdDot4{0%,28%{opacity:0}32%,92%{opacity:1}100%{opacity:0}}.rvd-chart circle.d5{animation:rvdDot5 4.2s ease infinite;}@keyframes rvdDot5{0%,35%{opacity:0}39%,92%{opacity:1}100%{opacity:0}}.rvd-chart circle.d6{animation:rvdDot6 4.2s ease infinite;}@keyframes rvdDot6{0%,42%{opacity:0}46%,92%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.rvd-chart *{animation:none!important;}}
+
 /* ===== 스크롤 무빙 버전 ===== */
 *{touch-action:pan-x pan-y;-webkit-tap-highlight-color:transparent;}
 html,body{height:auto;overflow:visible;overflow-x:clip;background:#fff;color:#4a4a4a;overscroll-behavior-x:none;word-break:keep-all;}
