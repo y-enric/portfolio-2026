@@ -761,3 +761,8 @@ a{color:inherit;}img,a{-webkit-user-drag:none;}
 .gnav>span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:#5DCC31;margin-right:8px;}
 #awards .kv.up{border-top:3px solid #5DCC31;}
 .stagger .kv{border-color:#5DCC31;}
+
+.mn{position:absolute;left:0;top:0;width:1440px;height:810px;transform:scale(var(--k,1));transform-origin:0 0;}
+.mn>img{display:block;width:1440px;height:810px;}
+.mn>video{position:absolute;left:146px;top:148px;width:358px;height:636px;object-fit:cover;border-radius:24px;background:#F4F5F8;}
+.mn>a{position:absolute;left:146px;top:98px;width:290px;height:30px;}

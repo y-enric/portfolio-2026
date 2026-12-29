@@ -21,12 +21,18 @@
   /* 화면 가운데에 온 작업물만 덱의 '현재 페이지'로 알려 준다 (등급 애니메이션, 영상 정지 등) */
   var pageIO = new IntersectionObserver(function (list) {
     list.forEach(function (e) {
-      var i = shots.indexOf(e.target);
+      var i = pages.indexOf(e.target);
       if (e.isIntersecting) window.deckEnter(i);
       else window.deckLeave(i);
     });
   }, { threshold: 0.55 });
-  shots.forEach(function (s) { pageIO.observe(s); });
+  var pages = shots.filter(function (s) { return !s.classList.contains('mn-shot'); });
+  pages.forEach(function (s) { pageIO.observe(s); });
+
+  /* 만날래 영상은 화면에서 벗어나면 멈춘다 */
+  all('.mn video').forEach(function (v) {
+    new IntersectionObserver(function (l) { if (!l[0].isIntersecting) v.pause(); }, { threshold: 0.3 }).observe(v);
+  });
 
   var words = document.querySelector('.words');
   words.innerHTML = words.textContent.trim().split(' ').map(function (w) { return '<span>' + w + '</span>'; }).join(' ');
