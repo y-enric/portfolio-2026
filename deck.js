@@ -245,7 +245,7 @@
       var sc = lbScaleForCards();
       vp.style.width = (262 * sc) + 'px'; vp.style.height = (262 * sc) + 'px';
       vp.style.borderRadius = '20px';
-      cards.style.transform = 'scale(' + sc + ')';
+      cards.style.transform = 'scale(' + (sc * 1.006) + ')';   // 가장자리에 틈이 비치지 않게 살짝 넘친다
       $$('.lb-card', cards).forEach(function (c) { c.classList.toggle('on', +c.getAttribute('data-card') === lb.idx); });
     } else {
       cards.hidden = true; img.hidden = false;
